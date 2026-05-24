@@ -52,5 +52,10 @@ flowchart TD
 3. **Label/Assignee Suggestions**: Heuristics based on keywords and sentiment.
 4. **Interactive CLI**: `questionary` for user-friendly prompts.
 
+## Note
+This repository was published under `fairyfemirins` due to GitHub namespace restrictions. A transfer to `femirins` is pending.
+
+To request a transfer, open an issue in this repository or contact `@femirins` on GitHub.
+
 ## License
 MIT
