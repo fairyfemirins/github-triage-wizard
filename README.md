@@ -1,64 +1,56 @@
-# Kindle Highlights to Markdown Converter
+# GitHub Issue Triage Wizard
 
-A tool to convert Kindle's "My Clippings.txt" file into structured Markdown notes for easy integration into note-taking systems or blogs.
+An **interactive CLI tool** for non-technical users to triage GitHub issues autonomously.
+
+![Demo](https://via.placeholder.com/600x400?text=GitHub+Triage+Wizard+Demo)
 
 ## Features
-- Parses `My Clippings.txt` into book titles, highlights, notes, and metadata.
-- Converts highlights into clean Markdown with blockquotes and metadata.
-- Supports Unicode and special characters.
+- **Interactive CLI Wizard**: Step-by-step prompts for labels, assignees, and confirmation.
+- **Autonomous Suggestions**: Uses keyword extraction and sentiment analysis to suggest labels/assignees.
+- **Human-in-the-Loop**: Requires user confirmation before applying changes.
+- **Mock Data Support**: Test without GitHub API access.
+
+## Note
+This repository was published under `fairyfemirins` due to GitHub namespace restrictions. A transfer to `femirins` is pending.
+
+To request a transfer, open an issue in this repository or contact `@femirins` on GitHub.
+
+## Installation
+```bash
+pip install PyGithub questionary textblob python-dotenv
+```
 
 ## Usage
-### Prerequisites
-- Python 3.6+
-
-### Installation
-Clone the repository:
+### Mock Mode (Testing)
 ```bash
-git clone https://github.com/Femirins/kindle-highlights-to-markdown.git
-cd kindle-highlights-to-markdown
+python triage_wizard.py --repo mock/repo --mock
 ```
 
-### Convert Clippings
+### Real Mode (GitHub API)
 ```bash
-python3 kindle_to_md.py "My Clippings.txt" output.md
-```
-
-### Example
-**Input (`My Clippings.txt`):**
-```
-The Pragmatic Programmer: Your Journey to Mastery (Andrew Hunt)
-- Your Highlight on page 123 | Added on Tuesday, May 14, 2026 9:28:25 PM
-
-The most important thing is to **think** about what you're doing.\n==========
-```
-
-**Output (`output.md`):**
-```markdown
-# The Pragmatic Programmer: Your Journey to Mastery (Andrew Hunt)
-
-> **Your Highlight on page 123** | Added on Tuesday, May 14, 2026 9:28:25 PM
-
-> The most important thing is to **think** about what you're doing.
-
----
+export GITHUB_TOKEN="your_github_token"
+python triage_wizard.py --repo OWNER/REPO
 ```
 
 ## Technical Architecture
-### Parsing Logic
-1. **Splitting Clippings:** The `My Clippings.txt` file is split into individual clippings using the `==========` delimiter.
-2. **Metadata Extraction:** Each clipping is parsed to extract:
-   - Book title
-   - Clipping type (highlight, note, or bookmark)
-   - Date added
-   - Highlight or note text
-3. **Markdown Generation:** The parsed data is converted into Markdown with:
-   - Book titles as headers (`#`)
-   - Metadata as bold text (`** **`)
-   - Highlights/notes as blockquotes (`> `)
+```mermaid
+flowchart TD
+    A[Start] --> B[Fetch Issues]
+    B --> C[Analyze Issue]
+    C --> D[Extract Keywords]
+    C --> E[Analyze Sentiment]
+    D --> F[Suggest Labels]
+    E --> F
+    F --> G[Interactive Prompts]
+    G --> H[Confirm Changes]
+    H --> I[Apply Changes]
+```
 
-### Error Handling
-- Skips malformed clippings (e.g., missing metadata or text).
-- Handles Unicode and special characters using `utf-8-sig` encoding.
+### Key Components
+1. **Keyword Extraction**: Regex-based extraction from issue titles/bodies.
+2. **Sentiment Analysis**: `TextBlob` for polarity scoring.
+3. **Label/Assignee Suggestions**: Heuristics based on keywords and sentiment.
+4. **Interactive CLI**: `questionary` for user-friendly prompts.
 
 ## License
-This project is licensed under the **MIT License**.
+MIT
